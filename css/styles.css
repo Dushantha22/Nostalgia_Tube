@@ -1,0 +1,607 @@
+/* Base Styles */
+:root {
+    --primary-color: #6200ea; /* Deep Purple */
+    --primary-light: #9d46ff; /* Lighter Purple */
+    --primary-dark: #0a00b6; /* Darker Purple */
+    --secondary-color: #ff4081; /* Bright Pink */
+    --text-color: #333333; /* Dark Grey */
+    --text-light: #666666; /* Medium Grey */
+    --background-color: #f0f2f5; /* Light Grey Blue - Softer background */
+    --card-color: #ffffff; /* White */
+    --border-radius: 12px;
+    --shadow: 0 6px 30px rgba(0, 0, 0, 0.08); /* Slightly more prominent, softer shadow */
+    --transition: all 0.3s ease-in-out; /* Added ease-in-out for smoother animations */
+    --font-family-primary: 'Poppins', sans-serif; /* Defined font variable */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-primary); /* Using font variable */
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased; /* Better font rendering on macOS/iOS */
+    -moz-osx-font-smoothing: grayscale; /* Better font rendering on Firefox */
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em; /* Slightly tighter letter spacing for headings */
+}
+
+h1 {
+    font-size: 2.8rem; /* Slightly larger for impact */
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Subtle text shadow for depth */
+}
+
+h2 {
+    font-size: 2rem; /* Slightly larger */
+    margin-bottom: 1.2rem; /* Increased margin for better separation */
+    color: var(--primary-color); /* Gave h2 a primary color for hierarchy */
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--text-light); /* Default paragraph color to light grey */
+}
+
+.tagline {
+    font-size: 1.3rem; /* Slightly larger */
+    color: var(--text-light);
+    margin-top: 0.5rem; /* Adjusted margin */
+    font-weight: 300; /* Lighter weight for a more elegant feel */
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 4rem; /* Increased margin for more breathing room */
+    padding-top: 2rem; /* Added padding to the top of the header */
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem; /* Adjusted margin */
+}
+
+.logo {
+    width: 60px; /* Slightly larger logo */
+    height: 60px;
+    /* Added a subtle shadow to the logo if it's an image that benefits from it */
+    filter: drop-shadow(0 4px 8px rgba(98, 0, 234, 0.2));
+}
+
+/* Time Machine Section */
+.time-machine-section {
+    margin-bottom: 5rem; /* More space before the next section */
+}
+
+.time-machine-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--card-color);
+    border-radius: var(--border-radius);
+    padding: 3.5rem; /* Increased padding */
+    box-shadow: var(--shadow);
+    gap: 3rem; /* Added gap for spacing between image and date picker */
+}
+
+.time-machine-img {
+    width: 45%; /* Adjusted width */
+    max-width: 450px; /* Increased max-width */
+    border-radius: var(--border-radius); /* Rounded corners for the image */
+    object-fit: cover;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); /* Deeper shadow for image */
+}
+
+.date-picker-container {
+    width: 50%; /* Adjusted width */
+}
+
+.date-input-group {
+    margin: 2rem 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.8rem; /* Increased margin */
+    font-weight: 600; /* Bolder label */
+    color: var(--text-color);
+    font-size: 1.1rem; /* Slightly larger font for labels */
+}
+
+input[type="date"] {
+    width: 100%;
+    padding: 1.2rem; /* Increased padding */
+    font-size: 1.05rem; /* Slightly larger font */
+    border: 2px solid #e0e0e0;
+    border-radius: var(--border-radius);
+    background-color: white;
+    transition: var(--transition);
+    color: var(--text-color); /* Ensured text color is readable */
+    appearance: none; /* Remove default browser date input styling */
+    -webkit-appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%236200ea"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-.5-5h-3.5v-2h5v6h-2v-4z"/></svg>'); /* Custom calendar icon */
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 24px;
+    padding-right: 3.5rem; /* Make space for the icon */
+}
+
+input[type="date"]:focus {
+    border-color: var(--primary-light); /* Lighter border on focus */
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(98, 0, 234, 0.15); /* Slightly larger, softer focus shadow */
+}
+
+.date-hint {
+    display: block;
+    font-size: 0.9rem; /* Slightly larger hint text */
+    color: var(--text-light);
+    margin-top: 0.8rem; /* Increased margin */
+    opacity: 0.9;
+}
+
+#generate-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem; /* Increased gap */
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 1.1rem 2.5rem; /* Increased padding */
+    font-size: 1.1rem; /* Larger font */
+    font-weight: 700; /* Bolder font */
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    text-transform: uppercase; /* Uppercase text for button */
+    letter-spacing: 0.05em; /* Added letter spacing */
+}
+
+#generate-btn:hover {
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary-color));
+    transform: translateY(-3px); /* More pronounced lift */
+    box-shadow: 0 8px 25px rgba(98, 0, 234, 0.25); /* Deeper shadow on hover */
+}
+
+.btn-icon {
+    font-size: 1.4rem; /* Larger icon */
+}
+
+/* Results Section */
+.results-section {
+    background-color: var(--card-color);
+    border-radius: var(--border-radius);
+    padding: 2.5rem; /* Increased padding */
+    box-shadow: var(--shadow);
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem; /* Increased margin */
+    flex-wrap: wrap;
+    gap: 1.5rem; /* Increased gap */
+}
+
+.filter-controls {
+    display: flex;
+    gap: 0.75rem; /* Increased gap */
+    flex-wrap: wrap; /* Allow filters to wrap on smaller screens */
+}
+
+.filter-btn {
+    background-color: #e9ecef; /* Lighter grey for inactive buttons */
+    color: var(--text-color);
+    border: none;
+    border-radius: 25px; /* More rounded pills */
+    padding: 0.6rem 1.2rem; /* Adjusted padding */
+    font-size: 0.95rem; /* Slightly larger font */
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.filter-btn:hover:not(.active) {
+    background-color: #dee2e6; /* Subtle hover effect */
+}
+
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 3px 10px rgba(98, 0, 234, 0.2); /* Shadow for active button */
+    font-weight: 600;
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem; /* Increased padding */
+}
+
+.loading-icon {
+    width: 70px; /* Larger loading icon */
+    height: 70px;
+    margin-bottom: 1.5rem; /* Increased margin */
+    animation: spin 1.5s linear infinite; /* Added a spin animation */
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Slightly wider min column */
+    gap: 2rem; /* Increased gap */
+    margin-bottom: 2.5rem; /* Increased margin */
+}
+
+.video-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Softer, slightly larger shadow */
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.video-card:hover {
+    transform: translateY(-8px); /* More pronounced lift */
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15); /* Deeper shadow on hover */
+}
+
+.video-thumbnail {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    overflow: hidden;
+    background-color: #f0f0f0; /* Placeholder background */
+}
+
+.video-thumbnail img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out; /* Smooth zoom on hover */
+}
+
+.video-card:hover .video-thumbnail img {
+    transform: scale(1.05);
+}
+
+.video-info {
+    padding: 1.2rem; /* Increased padding */
+    flex-grow: 1; /* Allows info to take available space */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.video-title {
+    font-size: 1.1rem; /* Slightly larger title */
+    font-weight: 600;
+    margin-bottom: 0.75rem; /* Adjusted margin */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--text-color);
+}
+
+.video-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem; /* Slightly larger meta text */
+    color: var(--text-light);
+    margin-top: 0.5rem; /* Added margin-top for better separation */
+}
+
+.video-views {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem; /* Increased gap */
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem; /* Increased gap */
+    background-color: #e0e0e0;
+    color: var(--text-color);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 0.9rem 1.8rem; /* Adjusted padding */
+    font-size: 1rem; /* Larger font */
+    font-weight: 600; /* Bolder font */
+    cursor: pointer;
+    transition: var(--transition);
+    margin: 0 auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Subtle shadow for back button */
+}
+
+.back-btn:hover {
+    background-color: #d0d0d0; /* Darker hover */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.no-results {
+    text-align: center;
+    padding: 4rem; /* Increased padding */
+    color: var(--text-light);
+    font-size: 1.2rem; /* Larger text */
+    font-weight: 500;
+}
+
+/* Video Modal */
+.video-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Slightly darker overlay */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0; /* Start hidden for animation */
+    visibility: hidden; /* Start hidden for animation */
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.video-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    position: relative;
+    width: 95%; /* Slightly wider */
+    max-width: 950px; /* Slightly larger max width */
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transform: scale(0.95); /* Start slightly smaller for animation */
+    transition: transform 0.3s ease-in-out;
+}
+
+.video-modal.active .modal-content {
+    transform: scale(1);
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 15px; /* Adjusted position */
+    right: 15px; /* Adjusted position */
+    background-color: rgba(0, 0, 0, 0.6); /* Slightly darker background */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px; /* Slightly larger button */
+    height: 35px;
+    font-size: 1.4rem; /* Larger icon */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.2s ease;
+}
+
+.close-modal-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8); /* Darker on hover */
+}
+
+.video-container {
+    position: relative;
+    padding-top: 56.25%;
+    width: 100%;
+    background-color: black; /* Black background for video player */
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none; /* Removed iframe border */
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 4rem; /* Increased margin */
+    padding-top: 2.5rem; /* Increased padding */
+    border-top: 1px solid #e7e7e7; /* Lighter border */
+    color: var(--text-light);
+    font-size: 0.95rem; /* Slightly larger font */
+    padding-bottom: 2rem; /* Added padding to the bottom */
+}
+
+.disclaimer {
+    font-size: 0.85rem; /* Slightly larger */
+    opacity: 0.8; /* Slightly less opaque for better readability */
+    margin-top: 1rem;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .time-machine-container {
+        flex-direction: column;
+        padding: 2.5rem;
+        gap: 2rem; /* Adjusted gap */
+    }
+
+    .time-machine-img {
+        width: 80%; /* Adjusted width */
+        max-width: 350px;
+        margin-bottom: 1.5rem; /* Adjusted margin */
+    }
+
+    .date-picker-container {
+        width: 100%;
+    }
+
+    .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        padding: 1.5rem; /* Adjusted padding */
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    .videos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Adjusted column size */
+        gap: 1.5rem;
+    }
+
+    .video-title {
+        font-size: 1rem;
+    }
+
+    .date-picker-container label {
+        font-size: 1rem;
+    }
+
+    input[type="date"] {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+
+    #generate-btn {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .tagline {
+        font-size: 1.1rem;
+    }
+
+    .logo-container {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .time-machine-container {
+        padding: 1.5rem;
+    }
+
+    .time-machine-img {
+        width: 90%;
+        margin-bottom: 1rem;
+    }
+
+    .filter-controls {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        justify-content: flex-start; /* Align filters to start */
+    }
+
+    .filter-btn {
+        flex-shrink: 0; /* Prevent buttons from shrinking too much */
+    }
+
+    .videos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-section {
+        padding: 1.5rem;
+    }
+
+    .modal-content {
+        width: 98%;
+    }
+
+    .close-modal-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 1rem;
+        top: 8px;
+        right: 8px;
+    }
+}
